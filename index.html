@@ -1,0 +1,34 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Motor de Busca Avançado</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Motor de Busca Avançado</h1>
+
+    <h2>Pesquisar</h2>
+    <form method="POST">
+        <input type="text" name="query" placeholder="Pesquisar..." required>
+        <button type="submit">Buscar</button>
+    </form>
+
+    <h2>Resultados:</h2>
+    <ul>
+        {% for r in results %}
+        <li>
+            <a href="{{ r.url }}" target="_blank">{{ r.url }}</a>
+            <p>{{ r.snippet }}...</p>
+        </li>
+        {% endfor %}
+    </ul>
+
+    <h2>Adicionar novo site:</h2>
+    <form action="/add" method="POST">
+        <input type="url" name="url" placeholder="https://example.com" required>
+        <input type="number" name="max_pages" placeholder="Máx páginas" value="10">
+        <button type="submit">Indexar</button>
+    </form>
+</body>
+</html>
